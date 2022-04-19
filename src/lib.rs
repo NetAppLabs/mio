@@ -93,6 +93,14 @@ pub mod windows {
     pub use crate::sys::named_pipe::NamedPipe;
 }
 
+#[cfg(all(target_os = "wasi", feature = "os-ext"))]
+#[cfg_attr(docsrs, doc(cfg(all(target_os = "wasi", feature = "os-ext"))))]
+pub mod wasi {
+    //! WASI only extensions.
+
+    pub use crate::sys::SourceFd;
+}
+
 pub mod features {
     //! # Mio's optional features.
     //!

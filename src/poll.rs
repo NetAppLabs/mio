@@ -653,7 +653,7 @@ impl Registry {
     }
 
     /// Get access to the `sys::Selector`.
-    #[cfg(any(not(target_os = "wasi"), feature = "net"))]
+    #[cfg(feature = "net")]
     pub(crate) fn selector(&self) -> &sys::Selector {
         &self.selector
     }
